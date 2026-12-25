@@ -12,6 +12,7 @@ export default function Navbar({ activeRegion, onRegionChange, onOpenSearch, onO
   const categories = [
     { name: "All Stories", path: "/" },
     { name: "Daily Briefs", path: "/briefs" },
+    { name: "Ask EV AI", path: "/ask" },
     { name: "Cars & SUVs", path: "/category/cars" },
     { name: "Commercial & Fleets", path: "/category/commercial" },
     { name: "Charging & Infra", path: "/category/charging" },
@@ -106,6 +107,14 @@ export default function Navbar({ activeRegion, onRegionChange, onOpenSearch, onO
             title="Search News">
             <Search className="w-4 h-4" />
           </button>
+
+          <Link
+            to="/ask"
+            className="hidden sm:flex items-center space-x-1.5 bg-[#0e192d] border border-cyan-500/40 text-cyan-300 px-3.5 py-2 rounded-xl font-bold text-xs hover:bg-[#132442] transition"
+          >
+            <Zap className="w-3.5 h-3.5 text-[#00aeef]" />
+            <span>Ask EV AI</span>
+          </Link>
 
           <button 
             onClick={onOpenNewsletter}

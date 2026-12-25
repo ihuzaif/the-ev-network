@@ -77,12 +77,11 @@ export default function HomePage({ activeRegion, onOpenNewsletter }) {
       {/* Latest Daily EV Intelligence Brief Spotlight */}
       {latestBrief && (
         <section className="max-w-7xl mx-auto px-4 sm:px-8">
-          <Link
-            to={`/briefs/${latestBrief.date}`}
-            className="block bg-gradient-to-r from-[#091526] via-[#0c1d35] to-[#081221] border border-cyan-500/30 hover:border-cyan-400/60 rounded-2xl p-5 sm:p-6 transition group shadow-lg shadow-cyan-950/20"
+          <div
+            className="bg-gradient-to-r from-[#091526] via-[#0c1d35] to-[#081221] border border-cyan-500/30 hover:border-cyan-400/60 rounded-2xl p-5 sm:p-6 transition shadow-lg shadow-cyan-950/20"
           >
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
-              <div className="space-y-1.5">
+              <Link to={`/briefs/${latestBrief.date}`} className="space-y-1.5 group flex-1">
                 <div className="flex items-center gap-2 text-[11px] font-mono uppercase tracking-widest text-cyan-400">
                   <Zap className="w-3.5 h-3.5" />
                   <span>Daily Intelligence Brief • {latestBrief.date}</span>
@@ -93,13 +92,25 @@ export default function HomePage({ activeRegion, onOpenNewsletter }) {
                 <p className="text-xs text-gray-400">
                   {latestBrief.bulletCount} verified Market Pulse signals ready to read — BESS economics, policy &amp; spot prices.
                 </p>
-              </div>
-              <div className="inline-flex items-center gap-2 bg-[#00aeef] text-black font-bold text-xs px-4 py-2.5 rounded-xl shrink-0 self-start md:self-center group-hover:brightness-110 transition">
-                <span>Read Today&apos;s Brief</span>
-                <ArrowRight className="w-4 h-4" />
+              </Link>
+              <div className="flex flex-wrap items-center gap-2.5 shrink-0 self-start md:self-center">
+                <Link
+                  to="/ask"
+                  className="inline-flex items-center gap-2 bg-[#0d1c33] border border-cyan-500/40 text-cyan-300 font-bold text-xs px-4 py-2.5 rounded-xl hover:bg-[#13284a] transition"
+                >
+                  <Sparkles className="w-4 h-4 text-[#00aeef]" />
+                  <span>Ask EV AI</span>
+                </Link>
+                <Link
+                  to={`/briefs/${latestBrief.date}`}
+                  className="inline-flex items-center gap-2 bg-[#00aeef] text-black font-bold text-xs px-4 py-2.5 rounded-xl hover:brightness-110 transition"
+                >
+                  <span>Read Today&apos;s Brief</span>
+                  <ArrowRight className="w-4 h-4" />
+                </Link>
               </div>
             </div>
-          </Link>
+          </div>
         </section>
       )}
 

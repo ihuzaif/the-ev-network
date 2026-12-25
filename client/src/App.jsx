@@ -9,6 +9,7 @@ import HomePage from './pages/HomePage';
 import ArticlePage from './pages/ArticlePage';
 import CategoryPage from './pages/CategoryPage';
 import BriefsPage from './pages/BriefsPage';
+import AskEvPage from './pages/AskEvPage';
 import OwnerDashboard from './pages/OwnerPortal/OwnerDashboard';
 
 function MainLayout() {
@@ -42,6 +43,7 @@ function MainLayout() {
           <Route path="/" element={<HomePage activeRegion={activeRegion} onOpenNewsletter={() => setNewsletterModalOpen(true)} />} />
           <Route path="/briefs" element={<BriefsPage />} />
           <Route path="/briefs/:date" element={<BriefsPage />} />
+          <Route path="/ask" element={<AskEvPage />} />
           <Route path="/article/:slug" element={<ArticlePage />} />
           <Route path="/category/:cat" element={<CategoryPage />} />
           <Route path="/region/:reg" element={<CategoryPage />} />

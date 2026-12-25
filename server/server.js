@@ -11,6 +11,7 @@ import { socialAgent } from './agents/socialAgent.js';
 import { newsletterAgent } from './agents/newsletterAgent.js';
 import { stockImageService } from './services/stockImageService.js';
 import { listBriefs, getBriefByDate } from './services/briefService.js';
+import { askEvAssistant, getAskEvStatus } from './services/askEvService.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -45,6 +46,27 @@ app.get('/api/briefs/:date', (req, res) => {
     return res.status(404).json({ success: false, message: 'Daily brief not found' });
   }
   res.json({ success: true, brief });
+});
+
+// ---------------------------------------------
+// Phase 2: Ask EV AI (Gemini Grounded Q&A)
+// ---------------------------------------------
+app.get('/api/ask-ev/status', (req, res) => {
+  res.json({ success: true, ...getAskEvStatus() });
+});
+
+app.post('/api/ask-ev', async (req, res) => {
+  try {
+    const { question, previousInteractionId } = req.body || {};
+    if (!question || typeof question !== 'string' || !question.trim()) {
+      return res.status(400).json({ success: false, message: 'Please provide a valid question.' });
+    }
+    const result = await askEvAssistant({ question, previousInteractionId });
+    res.json({ success: true, ...result });
+  } catch (err) {
+    console.error('Ask EV AI error:', err);
+    res.status(500).json({ success: false, message: err.message || 'Failed to query Ask EV AI' });
+  }
 });
 
 // ---------------------------------------------
