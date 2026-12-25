@@ -1,109 +1,98 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { Clock, Zap, Flame, ArrowRight } from 'lucide-react';
+import { Clock } from 'lucide-react';
 
 export default function HeroGrid({ leadArticle, sideArticles = [] }) {
   if (!leadArticle) return null;
 
   return (
-    <section className="max-w-7xl mx-auto px-4 sm:px-8 pt-6 pb-8">
-      <div className="flex items-center space-x-2 mb-4">
-        <Flame className="w-4 h-4 text-cyan-400 animate-pulse" />
-        <h2 className="text-xs uppercase tracking-widest font-extrabold text-gray-200">
-          Top Stories &amp; Breaking Technology
+    <section className="max-w-7xl mx-auto px-4 sm:px-8 pt-6 pb-4">
+      <div className="flex items-center space-x-2 mb-4 border-b border-[#E2DDD3] pb-2">
+        <span className="w-2 h-4 bg-[#B91C1C] inline-block" />
+        <h2 className="text-xs uppercase tracking-widest font-black text-[#B91C1C]">
+          Lead Intelligence
         </h2>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        {/* Main Lead Story Card (Span 7 or 8) */}
-        <div className="lg:col-span-8 group relative rounded-2xl overflow-hidden bg-[#0a101d] border border-[#172338] hover:border-cyan-500/50 transition-all shadow-xl flex flex-col justify-end min-h-[420px] sm:min-h-[480px]">
-          {/* Background Image / SVG Banner */}
-          <div className="absolute inset-0 z-0">
-            <img 
-              src={leadArticle.heroImage} 
+        {/* Main Lead Story Card */}
+        <div className="lg:col-span-8 group bg-[#FFFFFF] rounded-xl overflow-hidden border border-[#E2DDD3] hover:border-[#B91C1C]/60 transition-all shadow-sm flex flex-col">
+          <Link to={`/article/${leadArticle.slug}`} className="relative h-64 sm:h-80 overflow-hidden bg-[#EFECE4] block">
+            <img
+              src={leadArticle.heroImage}
               alt={leadArticle.title}
-              className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700 brightness-75"
+              className="w-full h-full object-cover object-center group-hover:scale-[1.02] transition-transform duration-500"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#040711] via-[#040711]/70 to-transparent" />
-          </div>
+          </Link>
 
-          {/* Content Overlay */}
-          <div className="relative z-10 p-6 sm:p-8 space-y-3">
-            <div className="flex items-center space-x-2.5">
-              <span className="bg-gradient-to-r from-[#0284c7] to-[#00aeef] text-white text-[11px] font-black uppercase tracking-widest px-2.5 py-1 rounded shadow-sm shadow-cyan-950/40">
-                ⚡ {leadArticle.category}
-              </span>
-              <span className="bg-[#121c2e]/80 text-gray-200 text-[11px] font-bold uppercase tracking-wider px-2 py-0.5 rounded border border-[#20304a]">
-                📍 {leadArticle.region}
-              </span>
-              {leadArticle.featured && (
-                <span className="bg-cyan-500/20 text-cyan-300 text-[10px] font-bold tracking-wider px-2 py-0.5 rounded border border-cyan-500/40">
-                  FEATURED
+          <div className="p-6 space-y-3 flex-1 flex flex-col justify-between">
+            <div className="space-y-2.5">
+              <div className="flex items-center space-x-2">
+                <span className="bg-[#B91C1C] text-white text-[10px] font-black uppercase tracking-widest px-2.5 py-0.5 rounded">
+                  {leadArticle.category}
                 </span>
-              )}
+                <span className="bg-[#EFECE4] text-[#111111] text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded border border-[#E2DDD3]">
+                  {leadArticle.region}
+                </span>
+              </div>
+
+              <Link to={`/article/${leadArticle.slug}`}>
+                <h1 className="text-2xl sm:text-3xl font-black text-[#B91C1C] group-hover:text-[#991B1B] transition-colors leading-tight">
+                  {leadArticle.title}
+                </h1>
+              </Link>
+
+              <p className="text-sm text-[#333333] line-clamp-2 leading-relaxed">
+                {leadArticle.summary}
+              </p>
             </div>
 
-            <Link to={`/article/${leadArticle.slug}`}>
-              <h1 className="text-2xl sm:text-3xl md:text-4xl font-black text-white group-hover:text-cyan-300 transition-colors leading-tight">
-                {leadArticle.title}
-              </h1>
-            </Link>
-
-            <p className="text-sm sm:text-base text-gray-300 line-clamp-2 leading-relaxed">
-              {leadArticle.summary}
-            </p>
-
-            <div className="flex items-center space-x-4 pt-2 text-xs text-gray-400 font-medium">
-              <span className="text-white font-semibold">{leadArticle.author}</span>
+            <div className="flex items-center space-x-3 pt-3 border-t border-[#EFECE4] text-xs text-[#525252] font-medium">
+              <span className="text-[#111111] font-semibold">{leadArticle.author}</span>
               <span>•</span>
               <span className="flex items-center">
-                <Clock className="w-3.5 h-3.5 mr-1 text-gray-500" />
+                <Clock className="w-3.5 h-3.5 mr-1" />
                 {leadArticle.readTime || '5 min read'}
               </span>
               <span>•</span>
-              <span className="text-gray-400">
+              <span>
                 {new Date(leadArticle.publishedAt).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}
               </span>
             </div>
           </div>
         </div>
 
-        {/* Side Trending Stack (Span 4) */}
+        {/* Side Stack */}
         <div className="lg:col-span-4 flex flex-col space-y-4">
-          <div className="bg-[#12151d] px-4 py-2.5 rounded-lg border border-[#212736] flex items-center justify-between">
-            <span className="text-xs font-bold uppercase tracking-wider text-white flex items-center">
-              <Zap className="w-3.5 h-3.5 mr-1.5 text-yellow-400" />
-              Trending Dispatches
+          <div className="bg-[#EFECE4] px-4 py-2 rounded-lg border border-[#E2DDD3] flex items-center justify-between">
+            <span className="text-xs font-black uppercase tracking-wider text-[#B91C1C]">
+              Latest Dispatches
             </span>
-            <span className="text-[10px] font-mono text-gray-500">AUTONOMOUS DISCOVERY</span>
           </div>
 
-          <div className="flex-1 flex flex-col justify-between space-y-3">
-            {sideArticles.slice(0, 3).map((article, idx) => (
-              <Link 
-                key={article.id || idx}
-                to={`/article/${article.slug}`}
-                className="group flex space-x-3.5 p-3.5 rounded-xl bg-[#0e1422] border border-[#1b253b] hover:border-[#00aeef]/60 hover:bg-[#121c2e] transition-all">
-                <div className="w-24 h-20 sm:w-28 sm:h-24 rounded-lg overflow-hidden shrink-0 bg-[#0c0e14] relative">
-                  <img 
-                    src={article.heroImage} 
-                    alt={article.title}
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                  />
-                  <span className="absolute top-1 left-1 bg-gradient-to-r from-[#0284c7] to-[#00aeef] text-black text-[9px] font-black px-1.5 py-0.5 rounded shadow">
-                    {article.category}
+          <div className="flex-1 flex flex-col space-y-3">
+            {sideArticles.map((art) => (
+              <Link
+                key={art.id}
+                to={`/article/${art.slug}`}
+                className="group bg-[#FFFFFF] border border-[#E2DDD3] hover:border-[#B91C1C]/60 rounded-xl p-4 transition flex gap-3.5 items-start"
+              >
+                <img
+                  src={art.heroImage}
+                  alt={art.title}
+                  className="w-20 h-20 rounded-lg object-cover shrink-0 bg-[#EFECE4]"
+                  loading="lazy"
+                />
+                <div className="space-y-1 min-w-0">
+                  <span className="text-[10px] font-bold uppercase tracking-wider text-[#B91C1C] block">
+                    {art.category} • {art.region}
                   </span>
-                </div>
-
-                <div className="flex-1 flex flex-col justify-between">
-                  <h3 className="text-xs sm:text-sm font-bold text-white group-hover:text-[#00aeef] transition-colors line-clamp-2 leading-snug">
-                    {article.title}
+                  <h3 className="text-sm font-bold text-[#111111] group-hover:text-[#B91C1C] transition-colors line-clamp-2 leading-snug">
+                    {art.title}
                   </h3>
-                  <div className="flex items-center space-x-2 text-[11px] text-gray-400 pt-1">
-                    <span>{article.region}</span>
-                    <span>•</span>
-                    <span>{new Date(article.publishedAt).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}</span>
-                  </div>
+                  <span className="text-[11px] text-[#525252] block">
+                    {art.readTime || '4 min read'}
+                  </span>
                 </div>
               </Link>
             ))}

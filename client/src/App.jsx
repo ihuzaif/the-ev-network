@@ -26,7 +26,7 @@ function MainLayout() {
   }
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#040711] text-gray-100 selection:bg-[#00aeef] selection:text-black">
+    <div className="min-h-screen flex flex-col bg-[#F7F4EE] text-[#111111] selection:bg-[#B91C1C] selection:text-white">
       {/* Live Market Ticker */}
       <MarketTicker />
 

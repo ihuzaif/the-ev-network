@@ -96,17 +96,17 @@ export default function AskEvPage() {
   return (
     <div className="max-w-5xl mx-auto px-4 sm:px-8 py-8 space-y-6">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-[#1c2230]">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-[#E2DDD3]">
         <div>
-          <Link to="/" className="inline-flex items-center text-xs text-cyan-400 hover:underline mb-2">
+          <Link to="/" className="inline-flex items-center text-xs text-[#B91C1C] font-semibold hover:underline mb-2">
             <ArrowLeft className="w-3.5 h-3.5 mr-1" /> Back to Newsroom
           </Link>
-          <h1 className="text-2xl sm:text-3xl font-black text-white tracking-tight flex items-center gap-2.5">
-            <Sparkles className="w-6 h-6 text-[#00aeef]" />
+          <h1 className="text-2xl sm:text-3xl font-black text-[#111111] tracking-tight flex items-center gap-2.5">
+            <Sparkles className="w-6 h-6 text-[#B91C1C]" />
             <span>Ask EV AI</span>
           </h1>
-          <p className="text-xs sm:text-sm text-gray-400 mt-1">
-            Grounded electric mobility Q&amp;A powered by Gemini and cited directly from our daily EV intelligence briefs.
+          <p className="text-xs sm:text-sm text-[#525252] mt-1">
+            Grounded electric mobility Q&amp;A cited directly from our daily EV intelligence briefs.
           </p>
         </div>
 
@@ -115,24 +115,24 @@ export default function AskEvPage() {
             <span
               className={`inline-flex items-center gap-1.5 text-[11px] font-mono px-3 py-1.5 rounded-lg border ${
                 status.configured
-                  ? 'bg-emerald-950/40 border-emerald-500/40 text-emerald-300'
-                  : 'bg-amber-950/40 border-amber-500/40 text-amber-300'
+                  ? 'bg-emerald-50 border-emerald-200 text-emerald-800'
+                  : 'bg-[#FFFFFF] border-[#E2DDD3] text-[#111111]'
               }`}
             >
               {status.configured ? (
-                <CheckCircle2 className="w-3.5 h-3.5" />
+                <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
               ) : (
-                <AlertCircle className="w-3.5 h-3.5" />
+                <AlertCircle className="w-3.5 h-3.5 text-[#B91C1C]" />
               )}
               <span>
-                {status.configured ? `${status.model} • ${status.briefsCount} briefs indexed` : `Archive ready (${status.briefsCount} briefs) • Needs GEMINI_API_KEY`}
+                {status.configured ? `${status.model} • ${status.briefsCount} briefs indexed` : `${status.briefsCount} briefs indexed • Citation mode`}
               </span>
             </span>
           )}
           {messages.length > 0 && (
             <button
               onClick={handleReset}
-              className="inline-flex items-center gap-1.5 text-xs text-gray-300 hover:text-white bg-[#0e1526] border border-[#1e2a42] px-3 py-1.5 rounded-lg transition"
+              className="inline-flex items-center gap-1.5 text-xs text-[#111111] hover:text-[#B91C1C] bg-[#FFFFFF] border border-[#E2DDD3] px-3 py-1.5 rounded-lg transition"
               title="Start a new conversation"
             >
               <RotateCcw className="w-3.5 h-3.5" />
@@ -144,8 +144,8 @@ export default function AskEvPage() {
 
       {/* Starter Prompts */}
       {messages.length === 0 && (
-        <div className="bg-[#0b0f1a] border border-[#1a2234] rounded-2xl p-6 space-y-4">
-          <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-cyan-400">
+        <div className="bg-[#FFFFFF] border border-[#E2DDD3] rounded-2xl p-6 space-y-4">
+          <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-[#B91C1C] font-bold">
             <Cpu className="w-4 h-4" />
             <span>Try asking about our verified intelligence archive</span>
           </div>
@@ -154,7 +154,7 @@ export default function AskEvPage() {
               <button
                 key={idx}
                 onClick={() => submitQuestion(q)}
-                className="text-left p-3.5 rounded-xl bg-[#080c16] border border-[#192338] hover:border-cyan-500/50 hover:bg-[#0e172a] text-sm text-gray-200 transition"
+                className="text-left p-3.5 rounded-xl bg-[#F7F4EE] border border-[#E2DDD3] hover:border-[#B91C1C] text-sm font-medium text-[#111111] transition"
               >
                 {q}
               </button>
@@ -170,26 +170,26 @@ export default function AskEvPage() {
             key={idx}
             className={`rounded-2xl p-5 border ${
               msg.role === 'user'
-                ? 'bg-[#0e1b30] border-cyan-500/30 ml-6 sm:ml-16'
+                ? 'bg-[#EFECE4] border-[#E2DDD3] ml-6 sm:ml-16'
                 : msg.error
-                ? 'bg-rose-950/20 border-rose-500/40 mr-2 sm:mr-10'
-                : 'bg-[#0b0f1a] border-[#1a2234] mr-2 sm:mr-10 space-y-4'
+                ? 'bg-rose-50 border-rose-200 mr-2 sm:mr-10'
+                : 'bg-[#FFFFFF] border-[#E2DDD3] mr-2 sm:mr-10 space-y-4'
             }`}
           >
-            <div className="text-[11px] font-mono uppercase tracking-wider text-gray-400 mb-1.5 flex items-center justify-between">
-              <span className={msg.role === 'user' ? 'text-cyan-400' : 'text-emerald-400'}>
+            <div className="text-[11px] font-mono uppercase tracking-wider text-[#525252] mb-1.5 flex items-center justify-between font-bold">
+              <span className={msg.role === 'user' ? 'text-[#111111]' : 'text-[#B91C1C]'}>
                 {msg.role === 'user' ? 'You' : 'VoltDrives Ask EV AI'}
               </span>
-              {msg.model && <span className="text-gray-500">{msg.model}</span>}
+              {msg.model && <span className="text-[#777777] font-normal">{msg.model}</span>}
             </div>
 
-            <div className="text-sm text-gray-200 whitespace-pre-wrap leading-relaxed">
+            <div className="text-sm text-[#111111] whitespace-pre-wrap leading-relaxed">
               {msg.text}
             </div>
 
             {msg.citations?.length > 0 && (
-              <div className="pt-3 border-t border-[#172136] space-y-2">
-                <div className="text-[11px] font-mono uppercase tracking-wider text-cyan-400 flex items-center gap-1.5">
+              <div className="pt-3 border-t border-[#EFECE4] space-y-2">
+                <div className="text-[11px] font-mono uppercase tracking-wider text-[#B91C1C] font-bold flex items-center gap-1.5">
                   <BookOpen className="w-3.5 h-3.5" />
                   <span>Grounded Sources ({msg.citations.length})</span>
                 </div>
@@ -198,19 +198,19 @@ export default function AskEvPage() {
                     <Link
                       key={c.id}
                       to={c.url}
-                      className="block p-3 rounded-xl bg-[#070b14] border border-[#182236] hover:border-cyan-500/50 transition group"
+                      className="block p-3 rounded-xl bg-[#F7F4EE] border border-[#E2DDD3] hover:border-[#B91C1C] transition group"
                     >
-                      <div className="flex items-center justify-between text-[10px] font-mono text-cyan-400 mb-1">
+                      <div className="flex items-center justify-between text-[10px] font-mono text-[#B91C1C] mb-1 font-bold">
                         <span className="inline-flex items-center gap-1">
                           <Calendar className="w-3 h-3" /> {c.date}
                         </span>
-                        <span className="text-gray-500">{c.section}</span>
+                        <span className="text-[#525252] font-normal">{c.section}</span>
                       </div>
-                      <div className="text-xs font-bold text-white group-hover:text-cyan-300 line-clamp-1 flex items-center justify-between gap-1">
+                      <div className="text-xs font-bold text-[#111111] group-hover:text-[#B91C1C] line-clamp-1 flex items-center justify-between gap-1">
                         <span>{c.title}</span>
                         <ExternalLink className="w-3 h-3 shrink-0 opacity-60" />
                       </div>
-                      <p className="text-[11px] text-gray-400 line-clamp-2 mt-1">{c.excerpt}</p>
+                      <p className="text-[11px] text-[#525252] line-clamp-2 mt-1">{c.excerpt}</p>
                     </Link>
                   ))}
                 </div>
@@ -220,8 +220,8 @@ export default function AskEvPage() {
         ))}
 
         {loading && (
-          <div className="bg-[#0b0f1a] border border-[#1a2234] rounded-2xl p-5 mr-2 sm:mr-10 font-mono text-xs text-cyan-400 animate-pulse">
-            Searching daily EV briefs and synthesizing grounded answer...
+          <div className="bg-[#FFFFFF] border border-[#E2DDD3] rounded-2xl p-5 mr-2 sm:mr-10 font-mono text-xs text-[#B91C1C] animate-pulse">
+            Searching daily EV briefs...
           </div>
         )}
       </div>
@@ -232,19 +232,19 @@ export default function AskEvPage() {
           e.preventDefault();
           submitQuestion();
         }}
-        className="sticky bottom-4 bg-[#0b0f1a]/95 backdrop-blur border border-[#24324d] rounded-2xl p-2 flex items-center gap-2 shadow-xl shadow-black/50"
+        className="sticky bottom-4 bg-[#FFFFFF] border border-[#D5CFC2] rounded-2xl p-2 flex items-center gap-2 shadow-lg"
       >
         <input
           type="text"
           value={question}
           onChange={(e) => setQuestion(e.target.value)}
-          placeholder="Ask about BESS payback, PM Surya Ghar, Lithium spot prices, 800V SiC..."
-          className="flex-1 bg-transparent px-3 py-2.5 text-sm text-white placeholder-gray-500 focus:outline-none"
+          placeholder="Ask about BESS payback, PM Surya Ghar, Lithium spot prices, Tata EVs..."
+          className="flex-1 bg-transparent px-3 py-2.5 text-sm text-[#111111] placeholder-[#777777] focus:outline-none"
         />
         <button
           type="submit"
           disabled={loading || !question.trim()}
-          className="inline-flex items-center gap-2 bg-gradient-to-r from-[#0284c7] to-[#00aeef] disabled:opacity-40 text-black font-bold text-xs px-4 py-2.5 rounded-xl hover:brightness-110 transition shrink-0"
+          className="inline-flex items-center gap-2 bg-[#B91C1C] hover:bg-[#991B1B] disabled:opacity-40 text-white font-bold text-xs px-4 py-2.5 rounded-xl transition shrink-0"
         >
           <Send className="w-3.5 h-3.5" />
           <span>Ask AI</span>

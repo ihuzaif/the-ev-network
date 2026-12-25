@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { TrendingUp, TrendingDown, Zap } from 'lucide-react';
+import { TrendingUp, TrendingDown } from 'lucide-react';
 
 export default function MarketTicker() {
   const [ticker, setTicker] = useState([
@@ -26,22 +26,21 @@ export default function MarketTicker() {
   }, []);
 
   return (
-    <div className="bg-[#050914] border-b border-[#121c2e] text-xs font-mono py-2 overflow-hidden flex items-center select-none">
-      <div className="flex items-center px-3 bg-gradient-to-r from-[#0284c7] to-[#00aeef] text-white font-bold tracking-wider uppercase text-[10px] py-1 rounded ml-2 mr-3 z-10 shrink-0 shadow-sm shadow-cyan-950/50">
-        <Zap className="w-3 h-3 mr-1 fill-current text-white animate-pulse" />
-        Live EV &amp; Battery Index
+    <div className="bg-[#EFECE4] border-b border-[#E2DDD3] text-xs font-mono py-2 overflow-hidden flex items-center select-none">
+      <div className="flex items-center px-3 bg-[#B91C1C] text-white font-bold tracking-wider uppercase text-[10px] py-1 rounded ml-2 mr-3 z-10 shrink-0">
+        Market Index
       </div>
 
       <div className="flex overflow-hidden relative w-full">
         <div className="animate-ticker flex items-center space-x-6 whitespace-nowrap">
           {ticker.concat(ticker).map((item, idx) => (
-            <div key={idx} className="inline-flex items-center space-x-2 text-gray-300 hover:text-white transition-colors cursor-default">
-              <span className="font-bold text-gray-100">{item.symbol}</span>
-              <span className="text-gray-400 text-[11px]">{item.name}</span>
-              <span className="text-white font-semibold">
+            <div key={idx} className="inline-flex items-center space-x-2 text-[#2B2B2B] cursor-default">
+              <span className="font-bold text-[#111111]">{item.symbol}</span>
+              <span className="text-[#666666] text-[11px]">{item.name}</span>
+              <span className="text-[#111111] font-semibold">
                 {item.unit || ""}{item.price.toLocaleString()}
               </span>
-              <span className={`inline-flex items-center font-medium ${item.isPositive ? 'text-emerald-400' : 'text-rose-400'}`}>
+              <span className={`inline-flex items-center font-semibold ${item.isPositive ? 'text-emerald-700' : 'text-[#B91C1C]'}`}>
                 {item.isPositive ? (
                   <TrendingUp className="w-3 h-3 mr-0.5 inline" />
                 ) : (
@@ -49,7 +48,7 @@ export default function MarketTicker() {
                 )}
                 {item.change}
               </span>
-              <span className="text-gray-600 pl-3">•</span>
+              <span className="text-[#C7C0B3] pl-3">•</span>
             </div>
           ))}
         </div>
