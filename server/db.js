@@ -4,10 +4,11 @@ import { fileURLToPath } from 'url';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
-const DATA_DIR = path.join(__dirname, 'data');
-const DB_FILE = path.join(DATA_DIR, 'database.json');
+const SEED_DB_FILE = path.join(__dirname, 'data', 'database.json');
+const DATA_DIR = process.env.VERCEL ? '/tmp' : path.join(__dirname, 'data');
+const DB_FILE = process.env.VERCEL ? path.join('/tmp', 'the-ev-network-db.json') : SEED_DB_FILE;
 
-if (!fs.existsSync(DATA_DIR)) {
+if (!process.env.VERCEL && !fs.existsSync(DATA_DIR)) {
   fs.mkdirSync(DATA_DIR, { recursive: true });
 }
 
@@ -326,8 +327,17 @@ class Database {
       if (fs.existsSync(DB_FILE)) {
         const raw = fs.readFileSync(DB_FILE, 'utf-8');
         this.data = JSON.parse(raw);
+      } else if (process.env.VERCEL && fs.existsSync(SEED_DB_FILE)) {
+        const raw = fs.readFileSync(SEED_DB_FILE, 'utf-8');
+        this.data = JSON.parse(raw);
       } else {
         this.save();
+      }
+      if (process.env.OWNER_EMAIL) {
+        this.data.settings.ownerEmail = process.env.OWNER_EMAIL;
+      }
+      if (process.env.OWNER_PASSWORD) {
+        this.data.settings.ownerPassword = process.env.OWNER_PASSWORD;
       }
     } catch (e) {
       console.error("Error reading database, using in-memory default:", e);

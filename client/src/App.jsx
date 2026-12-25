@@ -8,6 +8,7 @@ import NewsletterBanner from './components/NewsletterBanner';
 import HomePage from './pages/HomePage';
 import ArticlePage from './pages/ArticlePage';
 import CategoryPage from './pages/CategoryPage';
+import BriefsPage from './pages/BriefsPage';
 import OwnerDashboard from './pages/OwnerPortal/OwnerDashboard';
 
 function MainLayout() {
@@ -39,6 +40,8 @@ function MainLayout() {
       <main className="flex-1">
         <Routes>
           <Route path="/" element={<HomePage activeRegion={activeRegion} onOpenNewsletter={() => setNewsletterModalOpen(true)} />} />
+          <Route path="/briefs" element={<BriefsPage />} />
+          <Route path="/briefs/:date" element={<BriefsPage />} />
           <Route path="/article/:slug" element={<ArticlePage />} />
           <Route path="/category/:cat" element={<CategoryPage />} />
           <Route path="/region/:reg" element={<CategoryPage />} />

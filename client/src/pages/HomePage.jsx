@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { Link } from 'react-router-dom';
 import HeroGrid from '../components/HeroGrid';
 import ArticleCard from '../components/ArticleCard';
 import TelemetryLeaderboard from '../components/TelemetryLeaderboard';
@@ -6,10 +7,11 @@ import CommunityDebates from '../components/CommunityDebates';
 import EvCalculator from '../components/EvCalculator';
 import CommunityPoll from '../components/CommunityPoll';
 import NewsletterBanner from '../components/NewsletterBanner';
-import { Layers, Flame, Sparkles, Filter, RefreshCw } from 'lucide-react';
+import { Layers, Flame, Sparkles, Filter, RefreshCw, Zap, ArrowRight } from 'lucide-react';
 
 export default function HomePage({ activeRegion, onOpenNewsletter }) {
   const [articles, setArticles] = useState([]);
+  const [latestBrief, setLatestBrief] = useState(null);
   const [loading, setLoading] = useState(true);
   const [selectedCategory, setSelectedCategory] = useState('All');
 
@@ -47,6 +49,17 @@ export default function HomePage({ activeRegion, onOpenNewsletter }) {
     fetchArticles();
   }, [selectedCategory, activeRegion]);
 
+  useEffect(() => {
+    fetch('/api/briefs')
+      .then(r => r.json())
+      .then(data => {
+        if (data.success && data.briefs?.length > 0) {
+          setLatestBrief(data.briefs[0]);
+        }
+      })
+      .catch(() => {});
+  }, []);
+
   const leadArticle = articles.find(a => a.featured) || articles[0];
   const sideArticles = articles.filter(a => a.id !== (leadArticle ? leadArticle.id : null)).slice(0, 3);
   const remainingArticles = articles.filter(a => 
@@ -59,6 +72,35 @@ export default function HomePage({ activeRegion, onOpenNewsletter }) {
       {/* Hero Grid Section */}
       {leadArticle && (
         <HeroGrid leadArticle={leadArticle} sideArticles={sideArticles} />
+      )}
+
+      {/* Latest Daily EV Intelligence Brief Spotlight */}
+      {latestBrief && (
+        <section className="max-w-7xl mx-auto px-4 sm:px-8">
+          <Link
+            to={`/briefs/${latestBrief.date}`}
+            className="block bg-gradient-to-r from-[#091526] via-[#0c1d35] to-[#081221] border border-cyan-500/30 hover:border-cyan-400/60 rounded-2xl p-5 sm:p-6 transition group shadow-lg shadow-cyan-950/20"
+          >
+            <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+              <div className="space-y-1.5">
+                <div className="flex items-center gap-2 text-[11px] font-mono uppercase tracking-widest text-cyan-400">
+                  <Zap className="w-3.5 h-3.5" />
+                  <span>Daily Intelligence Brief • {latestBrief.date}</span>
+                </div>
+                <h3 className="text-lg sm:text-xl font-black text-white group-hover:text-cyan-300 transition">
+                  {latestBrief.headline}
+                </h3>
+                <p className="text-xs text-gray-400">
+                  {latestBrief.bulletCount} verified Market Pulse signals ready to read — BESS economics, policy &amp; spot prices.
+                </p>
+              </div>
+              <div className="inline-flex items-center gap-2 bg-[#00aeef] text-black font-bold text-xs px-4 py-2.5 rounded-xl shrink-0 self-start md:self-center group-hover:brightness-110 transition">
+                <span>Read Today&apos;s Brief</span>
+                <ArrowRight className="w-4 h-4" />
+              </div>
+            </div>
+          </Link>
+        </section>
       )}
 
       {/* Formula 1 & InsideEVs Telemetry & Charging Leaderboard */}

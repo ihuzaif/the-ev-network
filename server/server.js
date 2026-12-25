@@ -1,3 +1,4 @@
+import 'dotenv/config';
 import express from 'express';
 import cors from 'cors';
 import path from 'path';
@@ -9,6 +10,7 @@ import { mediaAgent } from './agents/mediaAgent.js';
 import { socialAgent } from './agents/socialAgent.js';
 import { newsletterAgent } from './agents/newsletterAgent.js';
 import { stockImageService } from './services/stockImageService.js';
+import { listBriefs, getBriefByDate } from './services/briefService.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -18,6 +20,32 @@ const PORT = process.env.PORT || 5000;
 
 app.use(cors());
 app.use(express.json());
+
+// ---------------------------------------------
+// Health & Daily Intelligence Briefs API
+// ---------------------------------------------
+app.get('/api/health', (req, res) => {
+  const briefs = listBriefs();
+  res.json({
+    ok: true,
+    env: process.env.NODE_ENV || 'development',
+    briefsCount: briefs.length,
+    timestamp: new Date().toISOString()
+  });
+});
+
+app.get('/api/briefs', (req, res) => {
+  const briefs = listBriefs();
+  res.json({ success: true, count: briefs.length, briefs });
+});
+
+app.get('/api/briefs/:date', (req, res) => {
+  const brief = getBriefByDate(req.params.date);
+  if (!brief) {
+    return res.status(404).json({ success: false, message: 'Daily brief not found' });
+  }
+  res.json({ success: true, brief });
+});
 
 // ---------------------------------------------
 // Public & Article Endpoints
@@ -247,7 +275,7 @@ app.put('/api/settings', (req, res) => {
 // ---------------------------------------------
 app.get('/feed.xml', (req, res) => {
   const articles = db.getArticles({ status: "published" }).slice(0, 20);
-  const siteUrl = "https://theevnetwork.com";
+  const siteUrl = process.env.SITE_URL || `${req.protocol}://${req.get('host')}`;
 
   let itemsXml = articles.map(a => `
     <item>
@@ -279,7 +307,7 @@ app.get('/feed.xml', (req, res) => {
 
 app.get('/sitemap.xml', (req, res) => {
   const articles = db.getArticles({ status: "published" });
-  const siteUrl = "https://theevnetwork.com";
+  const siteUrl = process.env.SITE_URL || `${req.protocol}://${req.get('host')}`;
 
   let urlsXml = articles.map(a => `
     <url>
@@ -314,19 +342,27 @@ if (fs.existsSync(distPath)) {
 
 // Fallback to index.html for React SPA client routing
 app.get('*', (req, res) => {
-  res.sendFile(path.join(distPath, 'index.html'));
+  const indexFile = path.join(distPath, 'index.html');
+  if (fs.existsSync(indexFile)) {
+    return res.sendFile(indexFile);
+  }
+  res.status(404).json({ success: false, message: 'Route not found' });
 });
 
-// Start background agent runner
-orchestrator.startBackgroundWorker(60);
+if (!process.env.VERCEL) {
+  // Start background agent runner in persistent server mode
+  orchestrator.startBackgroundWorker(60);
 
-app.listen(PORT, () => {
-  console.log(`====================================================`);
-  console.log(`⚡ THE EV NETWORK NEWSROOM SERVER RUNNING ON PORT ${PORT}`);
-  console.log(`🌐 Web App:     http://localhost:${PORT}`);
-  console.log(`🛡️ Owner Suite: http://localhost:${PORT}/owner`);
-  console.log(`📡 RSS Feed:    http://localhost:${PORT}/feed.xml`);
-  console.log(`🗺️ XML Sitemap: http://localhost:${PORT}/sitemap.xml`);
-  console.log(`⚙️ 24/7 Autonomous Agents: ACTIVE (Scout, Editor, Media, Social, Dispatch)`);
-  console.log(`====================================================`);
-});
+  app.listen(PORT, () => {
+    console.log(`====================================================`);
+    console.log(`⚡ THE EV NETWORK NEWSROOM SERVER RUNNING ON PORT ${PORT}`);
+    console.log(`🌐 Web App:     http://localhost:${PORT}`);
+    console.log(`🛡️ Owner Suite: http://localhost:${PORT}/owner`);
+    console.log(`📡 RSS Feed:    http://localhost:${PORT}/feed.xml`);
+    console.log(`🗺️ XML Sitemap: http://localhost:${PORT}/sitemap.xml`);
+    console.log(`⚙️ 24/7 Autonomous Agents: ACTIVE (Scout, Editor, Media, Social, Dispatch)`);
+    console.log(`====================================================`);
+  });
+}
+
+export default app;
