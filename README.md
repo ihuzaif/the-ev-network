@@ -1,99 +1,84 @@
-# ⚡ VoltDrives: Autonomous Electric Mobility News Intelligence Platform
+# ⚡ VoltDrives (`the-ev-network`)
 
-An interactive, high-performance news platform inspired by [ElectricDrives.tv](https://electricdrives.tv/), engineered to report 24/7 on electric vehicles (2W, 3W, 4W, commercial trucks & fleets), megawatt charging infrastructure, solid-state & LFP batteries, and automotive semiconductors covering both **India 🇮🇳** and **Global 🌐** markets.
-
-Behind the scenes, a fleet of **autonomous multi-agent AI workers** continuously scouts breaking news signals, drafts editorial-grade deep-dives with technical specifications, renders dynamic visual header cards, formats multi-platform social campaigns (X, LinkedIn, Instagram), and compiles weekly newsletter dispatches.
+**Autonomous Electric Mobility News & Intelligence Platform** covering **India 🇮🇳** and **Global 🌐** markets across electric vehicles (2W, 3W, 4W, commercial fleets), megawatt charging infrastructure, LFP & solid-state batteries, BESS economics, and automotive semiconductors.
 
 ---
 
-## 🌟 Key Architecture & Features
+## 🧭 System Architecture
 
-### 1. 📰 Editorial Front-End (ElectricDrives Lookalike)
-- **Top Barometer & Live Ticker**: Real-time stock prices (Tesla, BYD, Tata Motors, Mahindra, Rivian, Nvidia) and battery raw material commodities (Lithium Carbonate, Nickel, Cobalt, Cell Price/kWh).
-- **Hero Featured Grid**: Signature ElectricDrives layout with 1 prominent lead feature story and 3 vertically stacked trending stories.
-- **Regional & Category Hubs**: Instant filter pills across **Cars**, **Commercial Fleets**, **Charging & Infra**, **Battery Tech**, **Semiconductors**, and **India EV Spotlight**.
-- **Deep-Dive Article Reader**:
-  - Executive Key Takeaways bullet box.
-  - Interactive technical specifications table.
-  - **In-Browser Audio Player (TTS)**: Readers can listen to articles aloud via speech synthesis.
-  - Google Rich Snippets FAQ accordion.
-  - Multi-channel social sharing (X, LinkedIn, WhatsApp, Copy Link).
-- **Interactive EV Cost & Savings Calculator**:
-  - Interactive sliders for daily commute distance, fuel price, and electricity tariffs in both Indian Rupees (₹) and US Dollars ($).
-  - Calculates annual financial savings and CO₂ emission reductions in real time.
-- **Live Community Sentiment Poll**:
-  - Readers vote on battery chemistry transitions with instant animated percentage bars and celebration confetti.
-- **Newsletter Subscription Hub**:
-  - Instant modal previewing the latest issue of *The Volt Dispatch* with generated header graphics.
+```mermaid
+flowchart LR
+    A["Daily Intelligence<br/>(OEMs, Tariffs, Commodities)"] --> B["5-Agent Pipeline<br/>Scout → Editor → Media → Social → Newsletter"]
+    B --> C["Editorial Web Portal<br/>News, Calculators, Polls"]
+    B --> D["Owner Admin CMS<br/>/owner"]
+    B --> E["Syndication & Social<br/>RSS, Sitemap, X, LinkedIn, IG"]
+```
 
 ---
 
-### 2. 🤖 24/7 Autonomous Multi-Agent Fleet
-VoltDrives runs an integrated pipeline of 5 specialized agents:
-1. **Scout Agent**: Scans OEM press releases, patent filings, and industry registers across Global and Indian EV manufacturers.
-2. **Editor Agent**: Writes publication-grade articles complete with journalistic hooks, technical analysis, specifications, and Google Rich Snippet FAQs.
-3. **Media Agent**:
-   - Generates dynamic, high-contrast branded SVG banner cards (1200x630) on the fly.
-   - Generates issue headers for *The Volt Dispatch* (1200x480).
-   - Generates photorealistic AI image generation prompts for Google Imagen 3 / Midjourney.
-4. **Social Agent**:
-   - Formats tailored copy for **X (Twitter)** (hook + bullet points + link + hashtags).
-   - Formats thought-leadership articles for **LinkedIn**.
-   - Formats 5-slide **Instagram Carousel** copy with slide-by-slide breakdowns.
-5. **Newsletter Agent**:
-   - Compiles weekly editions of *The Volt Dispatch* featuring top stories, battery index movements, and publisher notes.
+## 📊 Coverage & Intelligence Pillars
+
+| Pillar | Focus Areas |
+| :--- | :--- |
+| **EV Markets** | India & Global 2W/3W/4W, Commercial Fleets, OEM Launches |
+| **Charging & Grid** | Highway Corridors, CPO Unit Economics, BESS Peak-Shaving & Tariffs |
+| **Battery & Commodities** | LFP vs. NMC Chemistry, Solid-State R&D, Lithium/Nickel/Cobalt Spot |
+| **Semiconductors** | SiC Power Electronics, BMS Controllers, Automotive Compute |
 
 ---
 
-### 3. 🛡️ Owner & Editorial Admin Portal (`/owner`)
-Access the protected dashboard at `http://localhost:5000/owner`:
-- **Default Login Credentials**:
-  - **Email**: `admin@voltdrives.com`
-  - **Password**: `admin123`
-- **Agent Mission Control**:
-  - Real-time status cards of all 5 agents (Status, Last Run, Completed Tasks).
-  - Live auto-refreshing streaming terminal log.
-  - **"Trigger Agent Run" Modal**: Enter any custom topic (e.g. *"Tata Motors launches 800V SiC platform"*) or let agents auto-scout on demand.
-  - **Auto-Publish Toggle**: Switch between direct publishing or holding new stories in drafts for manual review.
-- **Editorial CMS**:
-  - Full article table with view counts, likes, category tags, and region flags.
-  - 1-click Publish Drafts, Unpublish, Feature on homepage, or Delete.
-  - Manual article creator.
-- **Newsletter Studio & Canva Integration Hub**:
-  - Visual Banner Customizer: Customize title, issue number, and badge with instant SVG preview and 1-click SVG download or Data URI copy.
-  - **Canva Account Integration**: Direct links to Canva template editors with recommended dimensions (1200x480 newsletter, 1200x630 OG card, 1080x1080 Instagram square) and brand hex codes (`#95220E`, `#0B0D11`, `#F9FAFB`).
-  - Subscriber table with CSV export.
-- **Social Media Command Hub**:
-  - Interactive multi-tab visual previews of how articles look on **X**, **LinkedIn**, and **Instagram Carousel**.
-  - Interactive slide stepper for Instagram carousel cards.
-  - 1-click Copy formatted post or trigger automated webhooks (Buffer, Zapier, Make.com).
-- **SEO & Syndication Suite**:
-  - Live inspection of `/feed.xml` (RSS 2.0) and `/sitemap.xml` (Google Sitemap).
-  - Structured JSON-LD schema verification.
+## ✨ Key Features
+
+- **Editorial Front-End**: Live market barometer & commodity ticker, hero featured grid, regional/category filters, deep-dive article reader with specs tables, in-browser TTS audio player, and FAQ rich snippets.
+- **Interactive Tools**: Real-time **EV Cost & Savings Calculator** (`₹` / `$` commuter & CO₂ math) and live **Community Sentiment Polls**.
+- **Syndication & SEO**: Built-in RSS 2.0 (`/feed.xml`), XML Sitemap (`/sitemap.xml`), and JSON-LD structured data.
+
+<details>
+<summary><strong>🤖 24/7 Autonomous 5-Agent Pipeline</strong></summary>
+
+1. **Scout Agent** — Monitors OEM releases, regulatory updates, and market signals across India and global EV ecosystems.
+2. **Editor Agent** — Drafts structured deep-dives with executive takeaways, technical specs tables, and FAQ schemas.
+3. **Media Agent** — Generates dynamic SVG banner cards (`1200×630`), newsletter headers (`1200×480`), and image generation prompts.
+4. **Social Agent** — Formats channel-native copy for X (threads), LinkedIn (executive memos), and Instagram (4:5 `1080×1350` carousels).
+5. **Newsletter Agent** — Compiles editions of *The Volt Dispatch* with top stories and battery index movements.
+
+</details>
+
+<details>
+<summary><strong>🛡️ Owner & Editorial Admin Portal (<code>/owner</code>)</strong></summary>
+
+- **Agent Mission Control**: Real-time agent status cards, streaming logs, custom-topic trigger modal, and auto-publish vs. draft-hold toggle.
+- **Editorial CMS**: Publish, unpublish, feature, or delete articles, plus a manual article editor.
+- **Newsletter & Canva Studio**: SVG banner customizer, Canva dimension presets, and subscriber CSV export.
+- **Social Command Hub**: Interactive X, LinkedIn, and Instagram carousel previews with 1-click copy and webhook triggers.
+
+> Configure admin credentials and API keys via environment variables (`.env`) before deploying.
+
+</details>
 
 ---
 
-### 4. 🚀 Running the Platform
+## 🚀 Quick Start
 
-#### Step 1: Start the Newsroom Server
 ```bash
-cd C:\Users\Ahmad\.gemini\antigravity\scratch\volt-drives
+git clone https://github.com/ihuzaif/the-ev-network.git
+cd the-ev-network
+npm install
 npm start
 ```
-The server will boot on port `5000`:
-- **Web Portal**: [http://localhost:5000](http://localhost:5000)
-- **Owner Admin Portal**: [http://localhost:5000/owner](http://localhost:5000/owner)
-- **RSS News Feed**: [http://localhost:5000/feed.xml](http://localhost:5000/feed.xml)
-- **XML Sitemap**: [http://localhost:5000/sitemap.xml](http://localhost:5000/sitemap.xml)
 
-#### Step 2: (Optional) Client Hot-Reload Dev Server
-For active frontend development:
-```bash
-cd client
-npm run dev
-```
+- **Web Portal:** `http://localhost:5000`
+- **Admin Portal:** `http://localhost:5000/owner`
+- **RSS Feed / Sitemap:** `/feed.xml` • `/sitemap.xml`
 
-#### Step 3: Run End-to-End Verification Tests
+### Development & Testing
+
 ```bash
+# Optional: client hot-reload dev server
+cd client && npm run dev
+
+# End-to-end verification
 node test-e2e.js
 ```
+
+Docker (`Dockerfile`, `docker-compose.yml`) and Render (`render.yaml`) configurations are also included for deployment.
