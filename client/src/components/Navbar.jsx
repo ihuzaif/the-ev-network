@@ -13,6 +13,7 @@ export default function Navbar({ activeRegion, onRegionChange, onOpenSearch, onO
     { name: "All Stories", path: "/" },
     { name: "Daily Briefs", path: "/briefs" },
     { name: "Ask EV AI", path: "/ask" },
+    { name: "Morning Digest", path: "/digest" },
     { name: "Cars & SUVs", path: "/category/cars" },
     { name: "Commercial & Fleets", path: "/category/commercial" },
     { name: "Charging & Infra", path: "/category/charging" },

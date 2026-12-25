@@ -12,6 +12,7 @@ import { newsletterAgent } from './agents/newsletterAgent.js';
 import { stockImageService } from './services/stockImageService.js';
 import { listBriefs, getBriefByDate } from './services/briefService.js';
 import { askEvAssistant, getAskEvStatus } from './services/askEvService.js';
+import { DIGEST_TOPICS, buildPersonalizedDigest, sendDigestViaResend } from './services/digestService.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -142,12 +143,41 @@ app.get('/api/newsletter', (req, res) => {
 });
 
 app.post('/api/newsletter/subscribe', (req, res) => {
-  const { email } = req.body;
+  const { email, topics, cadence } = req.body;
   if (!email || !email.includes('@')) {
     return res.status(400).json({ success: false, message: "Valid email address required." });
   }
-  const result = db.addSubscriber(email);
+  const result = db.addSubscriber(email, topics, cadence);
   res.json({ success: true, ...result });
+});
+
+// ---------------------------------------------
+// Phase 3: Personalization & Morning Digest
+// ---------------------------------------------
+app.get('/api/digest/topics', (req, res) => {
+  res.json({ success: true, topics: DIGEST_TOPICS, resendConfigured: Boolean(process.env.RESEND_API_KEY) });
+});
+
+app.get('/api/digest/preview', (req, res) => {
+  const rawTopics = req.query.topics ? String(req.query.topics).split(',').map((s) => s.trim()).filter(Boolean) : [];
+  const cadence = req.query.cadence === 'weekly' ? 'weekly' : 'daily';
+  const siteUrl = process.env.SITE_URL || `${req.protocol}://${req.get('host')}`;
+  const digest = buildPersonalizedDigest({ topics: rawTopics, cadence, siteUrl });
+  res.json({ success: true, resendConfigured: Boolean(process.env.RESEND_API_KEY), digest });
+});
+
+app.post('/api/digest/send', async (req, res) => {
+  try {
+    const { to, topics, cadence } = req.body || {};
+    if (!to) {
+      return res.status(400).json({ success: false, message: 'Recipient email (to) is required.' });
+    }
+    const siteUrl = process.env.SITE_URL || `${req.protocol}://${req.get('host')}`;
+    const result = await sendDigestViaResend({ to, topics, cadence, siteUrl });
+    res.json({ success: true, ...result });
+  } catch (err) {
+    res.status(500).json({ success: false, message: err.message });
+  }
 });
 
 app.get('/api/newsletter/subscribers', (req, res) => {

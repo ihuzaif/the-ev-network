@@ -452,14 +452,25 @@ class Database {
     return this.data.marketTicker;
   }
 
-  addSubscriber(email) {
+  addSubscriber(email, topics = [], cadence = 'daily') {
+    const cleanTopics = Array.isArray(topics) && topics.length > 0
+      ? topics
+      : ['India 2W/3W/4W', 'Charging & BESS', 'Global Markets'];
+    const cleanCadence = cadence === 'weekly' ? 'weekly' : 'daily';
+
     const existing = this.data.subscribers.find(s => s.email.toLowerCase() === email.toLowerCase());
     if (existing) {
-      return { status: "already_subscribed", subscriber: existing };
+      existing.topics = cleanTopics;
+      existing.cadence = cleanCadence;
+      existing.updatedAt = new Date().toISOString();
+      this.save();
+      return { status: "updated", subscriber: existing };
     }
     const newSub = {
       id: 'sub-' + Date.now(),
       email,
+      topics: cleanTopics,
+      cadence: cleanCadence,
       subscribedAt: new Date().toISOString(),
       active: true
     };
